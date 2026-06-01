@@ -1,0 +1,42 @@
+{
+  "name": "simu",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "VPN state machine simulator with Autopilot and Playbook modes",
+  "main": "dist/index.js",
+  "bin": {
+    "simu": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/create-package-json.js",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli/index.js",
+    "start:gui": "node dist/gui/index.js",
+    "dev": "ts-node src/cli/index.ts",
+    "dev:gui": "ts-node src/gui/index.ts",
+    "test": "npm run typecheck && vitest run",
+    "test:parallel": "npm run typecheck && vitest run --threads 3",
+    "test:fast": "npm run typecheck && vitest run --threads 8",
+    "test:watch": "vitest",
+    "test:coverage": "npm run typecheck && vitest run --coverage",
+    "test:unit": "npm run typecheck && vitest run --no-coverage",
+    "test:property": "npm run typecheck && vitest run --reporter=verbose --run",
+    "test:ci": "npm run typecheck && vitest run --threads 3 --reporter=verbose --coverage",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "vpn",
+    "simulator",
+    "state-machine"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^1.6.1",
+    "fast-check": "^3.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  }
+}
